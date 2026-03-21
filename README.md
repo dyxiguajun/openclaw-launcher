@@ -1,97 +1,229 @@
 # OpenCLAW Launcher
 
-一个专业的 Windows 桌面应用，用于快速部署、管理和启动 OpenCLAW。
+> OpenCLAW 的桌面啟動器 - 簡單、直觀、高效
+
+[![Version](https://img.shields.io/github/package-json/v/dyxiguajun/openclaw-launcher)](https://github.com/dyxiguajun/openclaw-launcher)
+[![License](https://img.shields.io/github/license/dyxiguajun/openclaw-launcher)](LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/dyxiguajun/openclaw-launcher)](https://github.com/dyxiguajun/openclaw-launcher/commits/main)
+
+---
+
+## 🚀 快速開始
+
+### 安裝
+```bash
+# 克隆項目
+git clone https://github.com/dyxiguajun/openclaw-launcher.git
+cd openclaw-launcher
+
+# 安裝依賴
+npm install
+
+# 啟動應用
+npm run electron:serve
+```
+
+### 構建
+```bash
+# 構建所有平台
+npm run electron:build
+
+# 或指定平台
+npm run electron:build -- --win
+npm run electron:build -- --mac
+npm run electron:build -- --linux
+```
+
+---
 
 ## ✨ 功能特性
 
-### 核心功能
-- 🚀 **一键安装** - 智能向导式安装，自动检测系统环境
-- 🎮 **管理 OpenCLAW** - 启动/停止、版本管理、卸载
-- 🤖 **模型管理** - 支持本地模型和云端 API 模型
-- ⚙️ **系统集成** - 开机启动、后台运行、自动启动
-- 📦 **自动更新** - 检查并安装最新版本
-- 💾 **系统还原点** - 创建和管理系统还原点
-- 📊 **监控和统计** - 实时监控运行状态和资源使用
+### 📊 實時狀態監控
+- **運行狀態**：實時顯示服務運行狀態（帶脈衝動畫）
+- **版本信息**：當前安裝的 OpenCLAW 版本
+- **網關端口**：服務監聽端口
+- **安裝路徑**：OpenCLAW 安裝位置
 
-### API 管理
-- OpenAI GPT-4 / ChatGPT
-- Anthropic Claude
-- LocalAI
-- Ollama
-- 自定义 API 端点
+### ⚡ 一鍵控制
+- **啟動/停止**：快速啟動或停止 OpenCLAW 服務
+- **重啟服務**：一鍵重啟，無需手動操作
+- **狀態反饋**：操作時顯示加載動畫和提示
 
-### 高级功能
-- 🔧 **系统要求检查** - 自动检查硬件兼容性
-- 🧹 **磁盘清理** - 清理缓存文件
-- 📈 **使用统计** - 详细的 API 调用和性能统计
-- 🌓 **深色主题** - 舒适的深色界面设计
+### 🚀 快速訪問
+- **模型管理**：快速進入模型配置頁面
+- **系統設置**：訪問系統設置
+- **Control UI**：一鍵打開網頁版管理界面
+- **安裝管理**：管理安裝和版本
 
-## 🛠️ 技术栈
+### 🔧 高級功能
+- **檢查更新**：自動檢查並提示新版本
+- **查看日誌**：快速訪問運行日誌
+- **打開終端**：一鍵啟動命令行終端
+- **關於信息**：查看版本和系統信息
 
-- **框架**: Electron + Vue 3 + TypeScript
-- **UI 框架**: Tailwind CSS
-- **状态管理**: Pinia
+### 💡 智能提示
+- **三色消息系統**：成功（綠）、錯誤（紅）、信息（灰）
+- **動畫效果**：平滑的進入/退出動畫
+- **自動消失**：3 秒後自動關閉，不干擾操作
+
+### 📱 響應式設計
+- **移動優先**：適配各種屏幕尺寸
+- **自適應網格**：自動調整佈局
+- **觸控友好**：按鈕尺寸適合觸控操作
+
+---
+
+## 📸 界面預覽
+
+### 主界面
+```
+┌─────────────────────────────────────────────────────┐
+│  運行中  │  版本  │  端口  │  路徑                │
+│  🟢      │ 2026.3 │ 18789  │ C:\...\openclaw     │
+├─────────────────────────────────────────────────────┤
+│                                                     │
+│  ┌─────────────┐  ┌─────────────┐                 │
+│  │ ⚡ 運行控制 │  │ 🚀 快速訪問 │                 │
+│  │ ▶️ 啟動     │  │ 🤖 模型管理 │ ⚙️ 設置       │
+│  │ ⏹️ 停止     │  │ 🌐 ControlUI│ 📦 安裝       │
+│  │ 🔄 重啟     │  └─────────────┘                 │
+│  └─────────────┘                                  │
+│  ┌─────────────────────────────────────────────┐  │
+│  │ 🔧 高級操作                                 │  │
+│  │ 📥 檢查  │ 📋 日誌  │ 💻 終端  │ ℹ️ 關於  │  │
+│  └─────────────────────────────────────────────┘  │
+│                                                     │
+│  ┌──────────┬──────────┬──────────┐               │
+│  │ 最近操作 │ 磁盤使用 │ 系統信息 │               │
+│  └──────────┴──────────┴──────────┘               │
+└─────────────────────────────────────────────────────┘
+```
+
+---
+
+## 📖 使用文檔
+
+詳細的使用說明請查看：
+- [用戶操作指南](USER_GUIDE.md) - 完整的操作說明
+- [優化報告](OPTIMIZATION.md) - 改進詳情和技術細節
+
+### 快速上手
+
+1. **首次使用**
+   - 點擊「下載並安裝」安裝 OpenCLAW
+   - 點擊「啟動 OpenCLAW」啟動服務
+   - 點擊「Control UI」打開管理界面
+
+2. **日常使用**
+   - 啟動服務 → 使用功能 → 停止服務
+   - 定期檢查更新
+   - 查看日誌了解運行狀態
+
+3. **高級操作**
+   - 使用終端執行命令
+   - 查看詳細日誌
+   - 管理配置和插件
+
+---
+
+## 🛠️ 技術棧
+
+- **框架**: Vue 3 + TypeScript
+- **桌面**: Electron
+- **樣式**: Tailwind CSS
+- **狀態管理**: Pinia
 - **路由**: Vue Router
-- **打包工具**: Vite + Electron Builder
-- **系统信息**: systeminformation
-- **HTTP 客户端**: axios
+- **構建工具**: Vite
 
-## 📋 系统要求
+---
 
-- Windows 10 或更高版本
-- Node.js 16+
-- npm 或 yarn
-- 至少 8GB 内存
-- 至少 20GB 磁盘空间
+## 📦 項目結構
 
-## 🚀 快速开始
+```
+openclaw-launcher/
+├── electron/           # Electron 主進程
+│   └── main/          # 主進程代碼
+├── src/               # 前端代碼
+│   ├── components/    # Vue 組件
+│   ├── views/         # 頁面視圖
+│   ├── stores/        # Pinia 狀態管理
+│   └── utils/         # 工具函數
+├── USER_GUIDE.md      # 用戶操作指南
+├── OPTIMIZATION.md    # 優化報告
+└── README.md          # 本文件
+```
 
-### 安装依赖
+---
 
+## 🔧 開發指南
+
+### 環境要求
+- Node.js >= 18.0.0
+- npm >= 9.0.0
+
+### 安裝依賴
 ```bash
 npm install
 ```
 
-### 开发模式
-
+### 開發模式
 ```bash
-npm run dev
-npm run dev:electron
+npm run electron:serve
 ```
 
-### 构建 Windows 应用
-
+### 構建發布
 ```bash
-npm run build:win
+npm run electron:build
 ```
 
-## 📁 项目结构
+---
 
-```
-openclaw-launcher/
-├── electron/           # Electron 后端
-│   ├── main/          # 主进程
-│   └── preload/       # 预加载脚本
-├── src/               # Vue 前端
-│   ├── views/         # 页面组件
-│   ├── stores/        # 状态管理
-│   ├── router/        # 路由配置
-│   └── main.ts        # 应用入口
-└── index.html         # HTML 模板
-```
+## 📝 更新日誌
 
-## 🔐 权限管理
+### v1.0.0 (2026-03-20)
+- ✨ 全新設計的主界面，模塊化佈局
+- 🎨 優化狀態顯示，增加 4 個狀態卡片
+- 🚀 新增三個功能模塊：運行控制、快速訪問、高級操作
+- 💡 添加消息提示系統（成功/錯誤/信息）
+- 🎨 改進按鈕狀態反饋和加載動畫
+- 📊 新增統計信息區塊
+- 📚 添加完整的優化報告和用戶指南
 
-应用需要以下权限：
-- 读写文件系统权限
-- 网络访问权限
-- 进程管理权限
-- Windows 系统权限
+---
 
-## 📄 许可证
+## 🤝 貢獻
 
-MIT License
+歡迎提交 Issue 和 Pull Request！
 
-## 🙏 贡献
+1. Fork 本項目
+2. 創建特性分支 (`git checkout -b feature/AmazingFeature`)
+3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
+4. 推送到分支 (`git push origin feature/AmazingFeature`)
+5. 開啟 Pull Request
 
-欢迎提交 Pull Request 和问题报告！
+---
+
+## 📄 許可證
+
+MIT License - [查看許可證](LICENSE)
+
+---
+
+## 🙏 致謝
+
+- [OpenCLAW](https://github.com/openclaw/openclaw) - OpenCLAW 項目
+- [Vue.js](https://vuejs.org/) - Vue 框架
+- [Electron](https://www.electronjs.org/) - Electron 框架
+- [Tailwind CSS](https://tailwindcss.com/) - Tailwind CSS
+
+---
+
+## 📞 聯繫
+
+- **作者**: dyxiguajun
+- **GitHub**: [@dyxiguajun](https://github.com/dyxiguajun)
+- **項目地址**: [https://github.com/dyxiguajun/openclaw-launcher](https://github.com/dyxiguajun/openclaw-launcher)
+
+---
+
+**如果這個項目對你有幫助，請給個 ⭐ Star 支持一下！**
