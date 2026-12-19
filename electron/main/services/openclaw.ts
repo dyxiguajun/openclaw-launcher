@@ -133,8 +133,7 @@ export async function stopOpenCLAW(): Promise<{ success: boolean; message: strin
 
 export async function getStatus(): Promise<{ running: boolean; config: OpenCLAWConfig | null }> {
   const config = await detectOpenCLAW()
-  const running = config ? await checkIfRunning(config.path) : false
-  return { running, config }
+  return { running: config?.running ?? false, config }
 }
 
 export async function uninstallOpenCLAW(): Promise<{ success: boolean; message: string }> {
@@ -159,7 +158,8 @@ async function checkIfRunning(installPath: string): Promise<boolean> {
   try {
     if (process.platform === 'win32') {
       const output = execSync('tasklist').toString()
-      return output.includes('openclaw.exe')
+      // tasklist 的前两列是映像名称与 PID，Windows 文件名不区分大小写。
+      return /^[ \t]*openclaw\.exe[ \t]+\d+\b/im.test(output)
     } else {
       const output = execSync('ps aux').toString()
       return output.includes('openclaw')
