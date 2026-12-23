@@ -19,3 +19,7 @@ Beta 页面目前只有 GitHub 生成的源码压缩包。当前分支的 `packa
 | 网关状态、控制按钮和面板入口 | [首页](src/views/Home.vue) |
 | 桌面窗口与本地命令 | [Electron 主进程](electron/main/) |
 | 界面构建 | [Vite 配置](vite.config.ts) |
+
+## 许可
+
+本仓库中由 dyxiguajun 原创的启动器代码采用 [MIT + NO CLAUDE (MITNC-1.0)](LICENSE)。OpenClaw 上游和第三方依赖保留各自的许可。

@@ -5,7 +5,7 @@
   "main": "dist-electron/main/index.js",
   "homepage": "./",
   "author": "OpenCLAW Community",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "dev": "vite",
     "dev:electron": "wait-on http://localhost:5173 && electron .",
