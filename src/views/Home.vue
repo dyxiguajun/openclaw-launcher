@@ -210,9 +210,9 @@
     >
       <div v-if="message" class="fixed bottom-4 right-4 z-50">
         <div :class="[
-          'px-6 py-3 rounded-lg shadow-lg',
+          'px-6 py-3 rounded-lg shadow-lg text-white',
           messageType === 'success' ? 'bg-green-600' : messageType === 'error' ? 'bg-red-600' : 'bg-slate-800'
-        ] text-white">
+        ]">
           {{ message }}
         </div>
       </div>
