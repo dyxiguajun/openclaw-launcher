@@ -1,35 +1,56 @@
 <h1 align="center">OpenClaw Launcher</h1>
 
-<p align="center">一个在 Windows 上查看和控制本机 OpenClaw 网关的桌面原型。</p>
+<p align="center">Windows 上的本机 OpenClaw 网关控制原型。</p>
+
+<p align="center">
+  <a href="electron/main/index.ts"><img src="https://img.shields.io/badge/Electron-254E62?style=flat&amp;logo=electron&amp;logoColor=white" alt="Electron"></a>
+  <a href="src/views/Home.vue"><img src="https://img.shields.io/badge/Vue%203-287954?style=flat&amp;logo=vuedotjs&amp;logoColor=white" alt="Vue 3"></a>
+  <a href="src/stores/app.ts"><img src="https://img.shields.io/badge/TypeScript-245D9C?style=flat&amp;logo=typescript&amp;logoColor=white" alt="TypeScript"></a>
+  <a href="vite.config.ts"><img src="https://img.shields.io/badge/Vite-5E49B4?style=flat&amp;logo=vite&amp;logoColor=white" alt="Vite"></a>
+</p>
 
 <p align="center">
   <a href="https://github.com/dyxiguajun/openclaw-launcher/releases/tag/Beta">Beta 存档</a> ·
   <a href="https://github.com/openclaw/openclaw">OpenClaw 上游</a> ·
-  <a href="package.json">开发脚本</a>
+  <a href="package.json">开发脚本</a> ·
+  <a href="#技术栈与源码">技术栈与源码</a>
+</p>
+
+> **已停止维护 · 2026 年 12 月 29 日**
+>
+> 本项目不再发布功能、兼容性或安全更新。仓库保持可写，保留源码和历史记录。停更范围仅限本启动器。
+
+<p align="center">
+  <img src="docs/images/launcher.png" width="840" alt="启动器末版首页，显示示例网关进程、端口、停止提示与磁盘信息">
+  <br><sub>最后维护版的 Vue 渲染截图。使用模拟安装路径、运行状态和系统信息，未连接真实网关。</sub>
 </p>
 
 检测到本机安装后，首页显示运行状态、版本、端口和安装路径。Control UI 打开本机地址，未指定端口时使用 `18789`。
 
 ## 这版源码
 
-**Beta 是旧版源码存档，没有 Windows 安装包。** 当前 `main` 分支已更新 Windows 状态检测：每次刷新只读取一次进程列表，按完整的 `openclaw.exe` 映像名匹配，不区分大小写。它不检查网关端口是否可访问，也不能识别只以 `python.exe` 运行的 `run.py`。
+**Beta 是旧版源码存档，没有 Windows 安装包。** 本分支沿用 `main` 的 Windows 状态检测逻辑。每次刷新只读取一次进程列表，按完整的 `openclaw.exe` 映像名匹配，不区分大小写。它不检查网关端口是否可访问，也不能识别只以 `python.exe` 运行的 `run.py`。
 
-首页的启动和停止操作已接到主进程。**停止会尝试强制结束所有同名的 `openclaw.exe` 进程**，不按安装目录区分。重启按钮还没有对应的 Electron 接口。
+首页的启动和停止操作已接到主进程。点击停止时需要确认。**确认后会尝试强制结束所有同名的 `openclaw.exe` 进程**，不按安装目录区分。请先保存任务，操作后刷新状态。
 
-`npm run dev` 只启动 Vite 界面。当前构建脚本生成 `dist-renderer/`，仍缺少将 Electron 主进程编译到 `dist-electron/main/index.js` 的步骤。刚克隆仓库后，直接运行 `npm run build:win` 还不能生成可用的桌面程序。
+最后维护版修复了界面构建和系统信息显示，移除了未接通的重启、日志和终端按钮，并把更新入口改为停更说明。
 
-| 要看什么 | 源码位置 |
-| --- | --- |
-| 网关状态、控制按钮和面板入口 | [首页](src/views/Home.vue) |
-| 桌面窗口与本地命令 | [Electron 主进程](electron/main/) |
-| Windows 进程识别 | [网关服务](electron/main/services/openclaw.ts) · [回归测试](tests/openclaw-status.test.mjs) |
-| 界面构建 | [Vite 配置](vite.config.ts) |
+[Vite 配置](vite.config.ts) 使用相对资源路径。`npm run dev` 只启动 Vite 界面。当前构建脚本生成 `dist-renderer/`，仍缺少将 Electron 主进程编译到 `dist-electron/main/index.js` 的步骤。刚克隆仓库后，直接运行 `npm run build:win` 还不能生成可用的桌面程序。
 
 用 Node.js 22.13 或更新版本在仓库根目录运行状态检测测试。测试使用模拟进程列表，不启动 Electron，也不操作本机网关。
 
 ```sh
 node --experimental-vm-modules --test tests/openclaw-status.test.mjs
 ```
+
+## 技术栈与源码
+
+| 功能 | 实现 |
+| --- | --- |
+| 桌面端 | [Electron 主进程](electron/main/) 的[入口](electron/main/index.ts)创建窗口，[预加载脚本](electron/preload/index.ts) 暴露受限的本地接口。 |
+| 界面 | [Vue 3 首页](src/views/Home.vue) 展示数据，[Pinia](src/stores/app.ts) 维护网关状态。 |
+| Windows 进程识别 | [网关服务](electron/main/services/openclaw.ts) · [离线测试](tests/openclaw-status.test.mjs) |
+| 仅验证渲染端 | 在仓库根目录运行 `npm ci --legacy-peer-deps --ignore-scripts`，再运行 `npx --no-install vite build`。 |
 
 ## 许可
 

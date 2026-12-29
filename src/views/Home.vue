@@ -88,15 +88,10 @@
               <span>{{ isLoading ? '⏳' : '⏹️' }}</span>
               <span>{{ isLoading ? '停止中...' : '停止 OpenCLAW' }}</span>
             </button>
-            
-            <button
-              @click="restartOpenCLAW"
-              :disabled="isLoading || !appStore.openclaw.running"
-              class="w-full bg-slate-700 hover:bg-slate-600 disabled:bg-slate-800 text-white font-semibold px-6 py-3 rounded-lg transition-colors flex items-center justify-center gap-2"
-            >
-              <span>🔄</span>
-              <span>重启服务</span>
-            </button>
+
+            <p v-if="appStore.openclaw.running" class="text-sm text-slate-300">
+              停止操作会影响所有同名进程，请先保存正在进行的任务。
+            </p>
           </div>
         </div>
 
@@ -138,43 +133,6 @@
         </div>
       </div>
 
-      <!-- 高级操作 -->
-      <div class="bg-slate-800 rounded-xl p-6 border border-slate-700">
-        <h3 class="text-white font-semibold text-lg mb-4 flex items-center gap-2">
-          <span>🔧</span> 高级操作
-        </h3>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <button
-            @click="checkUpdate"
-            class="bg-slate-700 hover:bg-slate-600 text-white text-sm px-4 py-3 rounded-lg transition-colors flex flex-col items-center gap-1"
-          >
-            <span class="text-2xl">📥</span>
-            <span>检查更新</span>
-          </button>
-          <button
-            @click="viewLogs"
-            class="bg-slate-700 hover:bg-slate-600 text-white text-sm px-4 py-3 rounded-lg transition-colors flex flex-col items-center gap-1"
-          >
-            <span class="text-2xl">📋</span>
-            <span>查看日志</span>
-          </button>
-          <button
-            @click="openTerminal"
-            class="bg-slate-700 hover:bg-slate-600 text-white text-sm px-4 py-3 rounded-lg transition-colors flex flex-col items-center gap-1"
-          >
-            <span class="text-2xl">💻</span>
-            <span>终端</span>
-          </button>
-          <button
-            @click="showAbout"
-            class="bg-slate-700 hover:bg-slate-600 text-white text-sm px-4 py-3 rounded-lg transition-colors flex flex-col items-center gap-1"
-          >
-            <span class="text-2xl">ℹ️</span>
-            <span>关于</span>
-          </button>
-        </div>
-      </div>
-
       <!-- 统计信息 -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="bg-slate-800 rounded-xl p-5 border border-slate-700">
@@ -187,14 +145,12 @@
           </p>
         </div>
         <div class="bg-slate-800 rounded-xl p-5 border border-slate-700">
-          <h4 class="text-white font-medium mb-2 text-sm">💾 磁盘使用</h4>
-          <p class="text-slate-400 text-xs">工作区：计算中...</p>
-          <p class="text-slate-400 text-xs">缓存：计算中...</p>
+          <h4 class="text-white font-medium mb-2 text-sm">磁盘可用空间</h4>
+          <p class="text-slate-300 text-sm">{{ diskFree }}</p>
         </div>
         <div class="bg-slate-800 rounded-xl p-5 border border-slate-700">
-          <h4 class="text-white font-medium mb-2 text-sm">📊 系统信息</h4>
-          <p class="text-slate-400 text-xs">Node: {{ systemInfo.node || '检测中...' }}</p>
-          <p class="text-slate-400 text-xs">系统：{{ systemInfo.os || '检测中...' }}</p>
+          <h4 class="text-white font-medium mb-2 text-sm">系统信息</h4>
+          <p class="text-slate-300 text-sm">{{ platform }}</p>
         </div>
       </div>
     </div>
@@ -231,7 +187,8 @@ const isLoading = ref(false)
 const message = ref('')
 const messageType = ref<'success' | 'error' | 'info'>('info')
 const lastAction = ref<{ start?: string; stop?: string }>({})
-const systemInfo = ref<{ node?: string; os?: string }>({})
+const platform = ref('未获取')
+const diskFree = ref('未获取')
 
 const showMessage = (msg: string, type: 'success' | 'error' | 'info' = 'info') => {
   message.value = msg
@@ -258,10 +215,11 @@ const startOpenCLAW = async () => {
 }
 
 const stopOpenCLAW = async () => {
+  if (!window.confirm('将尝试强制结束所有 openclaw.exe 进程，可能中断其他任务。确定继续吗？')) return
   isLoading.value = true
   try {
     const result = await (window as any).electron.openclaw.stop()
-    showMessage(result.message || '停止成功', result.success ? 'success' : 'error')
+    showMessage(result.success ? '已发送停止请求，请核对运行状态' : (result.message || '停止失败'), result.success ? 'info' : 'error')
     if (result.success) {
       await appStore.updateStatus()
       lastAction.value.stop = new Date().toLocaleString()
@@ -271,49 +229,6 @@ const stopOpenCLAW = async () => {
   } finally {
     isLoading.value = false
   }
-}
-
-const restartOpenCLAW = async () => {
-  isLoading.value = true
-  try {
-    const result = await (window as any).electron.openclaw.restart()
-    showMessage(result.message || '重启成功', result.success ? 'success' : 'error')
-    if (result.success) {
-      await appStore.updateStatus()
-    }
-  } catch (error: any) {
-    showMessage(error.message || '重启失败', 'error')
-  } finally {
-    isLoading.value = false
-  }
-}
-
-const checkUpdate = async () => {
-  try {
-    showMessage('正在检查更新...', 'info')
-    const result = await (window as any).electron.openclaw.checkUpdate()
-    if (result.hasUpdate) {
-      showMessage(`发现新版本：${result.version}`, 'info')
-    } else {
-      showMessage('已是最新版本', 'success')
-    }
-  } catch (error: any) {
-    showMessage(error.message || '检查更新失败', 'error')
-  }
-}
-
-const viewLogs = () => {
-  showMessage('打开日志文件中...', 'info')
-  // TODO: 实现日志查看
-}
-
-const openTerminal = () => {
-  showMessage('打开终端...', 'info')
-  // TODO: 实现终端打开
-}
-
-const showAbout = () => {
-  showMessage('OpenCLAW Launcher v1.0.0', 'info')
 }
 
 const openControlUI = () => {
@@ -347,12 +262,17 @@ const locateOpenCLAW = async () => {
 }
 
 onMounted(async () => {
-  // 获取系统信息
+  const system = (window as any).electron?.system
+  if (!system?.info) return
   try {
-    const info = await (window as any).electron.openclaw.getSystemInfo()
-    systemInfo.value = info
-  } catch (error) {
-    console.error('获取系统信息失败:', error)
+    const info = await system.info()
+    platform.value = [info.platform, info.arch].filter(Boolean).join(' · ') || '未获取'
+    const disk = info.diskSpace
+    if (disk?.total > 0 && Number.isFinite(disk.available) && disk.available >= 0) {
+      diskFree.value = `${(disk.available / 1024 ** 3).toFixed(1)} GiB`
+    }
+  } catch {
+    // The gateway controls remain available if system information cannot be read.
   }
 })
 </script>

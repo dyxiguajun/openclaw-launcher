@@ -101,17 +101,9 @@
           </div>
         </div>
 
-        <!-- 更新与维护 -->
         <div class="bg-slate-800 rounded-xl p-6 border border-slate-700 col-span-1">
-          <h3 class="text-lg font-bold text-white mb-4">📦 更新</h3>
-          <button
-            @click="checkForUpdates"
-            :disabled="checkingUpdates"
-            class="w-full px-4 py-3 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-600 text-white rounded-lg transition-colors mb-2"
-          >
-            {{ checkingUpdates ? '检查中...' : '检查更新' }}
-          </button>
-          <p class="text-sm text-slate-400">最后检查: {{ lastCheckedUpdate }}</p>
+          <h3 class="text-lg font-bold text-white mb-4">维护状态</h3>
+          <p class="text-sm text-slate-300">启动器于 2026 年 12 月 29 日停止维护。此状态仅适用于本启动器。</p>
         </div>
 
         <!-- 数据管理 -->
@@ -251,8 +243,6 @@ const systemInfo = ref({
 
 const restorePoints = ref<any[]>([])
 const viewSystemInfo = ref(false)
-const checkingUpdates = ref(false)
-const lastCheckedUpdate = ref('未检查')
 const message = ref('')
 
 onMounted(async () => {
@@ -275,23 +265,6 @@ const loadRestorePoints = async () => {
     restorePoints.value = points
   } catch (error) {
     message.value = '加载还原点失败'
-  }
-}
-
-const checkForUpdates = async () => {
-  checkingUpdates.value = true
-  try {
-    const update = await (window as any).electron.update.check()
-    if (update) {
-      message.value = `发现新版本: ${update.version}`
-    } else {
-      message.value = '已是最新版本'
-    }
-    lastCheckedUpdate.value = new Date().toLocaleString()
-  } catch (error) {
-    message.value = '检查更新失败'
-  } finally {
-    checkingUpdates.value = false
   }
 }
 

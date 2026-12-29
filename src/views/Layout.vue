@@ -1,7 +1,7 @@
 <template>
   <div class="flex h-screen bg-slate-900">
     <!-- 侧边栏 -->
-    <aside class="w-64 bg-slate-800 border-r border-slate-700 overflow-y-auto">
+    <aside class="flex w-64 shrink-0 flex-col bg-slate-800 border-r border-slate-700 overflow-y-auto">
       <div class="p-6">
         <div class="flex items-center gap-2 mb-8">
           <div class="text-3xl">🚀</div>
@@ -27,7 +27,7 @@
       </div>
 
       <!-- 底部信息 -->
-      <div class="absolute bottom-0 left-0 right-0 p-6 border-t border-slate-700">
+      <div class="mt-auto p-6 border-t border-slate-700">
         <div v-if="appStore.openclaw" class="text-sm space-y-1">
           <p class="text-slate-400">OpenCLAW</p>
           <p class="text-white font-medium">{{ appStore.openclaw.version }}</p>
@@ -47,7 +47,7 @@
     </aside>
 
     <!-- 主内容区域 -->
-    <main class="flex-1 flex flex-col">
+    <main class="flex-1 min-w-0 flex flex-col">
       <!-- 顶部栏 -->
       <header class="bg-slate-800 border-b border-slate-700 px-8 py-4">
         <div class="flex items-center justify-between">
@@ -55,6 +55,7 @@
             {{ currentPageTitle }}
           </h2>
           <div class="flex items-center gap-4">
+            <span class="text-sm text-amber-200">启动器已停止维护 · 2026-12-29</span>
             <button
               @click="refreshStatus"
               class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors"
