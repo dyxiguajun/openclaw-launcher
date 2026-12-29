@@ -25,17 +25,19 @@
   <br><sub>最后维护版的 Vue 渲染截图。使用模拟安装路径、运行状态和系统信息，未连接真实网关。</sub>
 </p>
 
-检测到本机安装后，首页显示运行状态、版本、端口和安装路径。Control UI 打开本机地址，未指定端口时使用 `18789`。
+首页显示安装目录、版本提示和进程状态。「Control UI」按配置中的端口打开本机地址，没有配置时使用 `18789`。界面不探测实际监听端口。自动发现安装目录时，启动器从 `version.txt` 读取版本，缺少该文件就显示默认值 `1.0.0`。
 
 ## 这版源码
 
 **Beta 是旧版源码存档，没有 Windows 安装包。** 本分支沿用 `main` 的 Windows 状态检测逻辑。每次刷新只读取一次进程列表，按完整的 `openclaw.exe` 映像名匹配，不区分大小写。它不检查网关端口是否可访问，也不能识别只以 `python.exe` 运行的 `run.py`。
 
-首页的启动和停止操作已接到主进程。点击停止时需要确认。**确认后会尝试强制结束所有同名的 `openclaw.exe` 进程**，不按安装目录区分。请先保存任务，操作后刷新状态。
+启动时优先运行 `bin/openclaw.exe`，找不到时尝试用 Python 运行 `run.py`。只有 Python 进程时，状态栏可能仍显示「已停止」。
+
+**确认停止后，启动器会尝试强制结束所有同名的 `openclaw.exe` 进程**，不按安装目录区分，也不会结束 `python.exe`。请先保存任务。停止命令失败时界面仍可能显示请求已发送，请刷新并核对进程。
 
 最后维护版修复了界面构建和系统信息显示，移除了未接通的重启、日志和终端按钮，并把更新入口改为停更说明。
 
-[Vite 配置](vite.config.ts) 使用相对资源路径。`npm run dev` 只启动 Vite 界面。当前构建脚本生成 `dist-renderer/`，仍缺少将 Electron 主进程编译到 `dist-electron/main/index.js` 的步骤。刚克隆仓库后，直接运行 `npm run build:win` 还不能生成可用的桌面程序。
+[Vite 配置](vite.config.ts) 使用相对资源路径。`npm run dev` 只启动 Vite 界面。当前构建脚本生成 `dist-renderer/`，没有生成 `package.json` 指定的 `dist-electron/main/index.js`。此外，[窗口入口](electron/main/index.ts)仍把预加载路径指向 `../preload/index.ts`，需要编译预加载脚本并对齐运行路径。刚克隆仓库后，直接运行 `npm run build:win` 还不能生成可用的桌面程序。
 
 用 Node.js 22.13 或更新版本在仓库根目录运行状态检测测试。测试使用模拟进程列表，不启动 Electron，也不操作本机网关。
 
